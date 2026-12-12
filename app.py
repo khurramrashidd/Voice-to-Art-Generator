@@ -12,28 +12,20 @@ os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 # ===============================================
 # CONFIGURATION
 # ===============================================
+def _keys(name, placeholder):
+    """Comma-separated keys from an environment variable."""
+    return [k.strip() for k in os.environ.get(name, placeholder).split(",") if k.strip()]
+
 CONFIG = {
     "stability": {
         "endpoint": "https://api.stability.ai/v2beta/stable-image/generate/core",
-        "keys": [
-            "sk-xY925Lvv8GQLcqBPfrHIpJLHFCsm2bFUoTZ2zUb1OEYZutV1",
-            "sk-Rt03FGD4wiNOF0praLJM3LF6tBBqeKVIGVcQNdlWiWLLzAr3",
-            "sk-YwffXJUFPt7ZUc93FTGLUmrMVEsjdVmFETIcmXXvwENmAns1",
-            "sk-x0RMjdzYEP50Qf2BWosuuYHMo8X1T5QxbdVLRPrcShaddKJ5"
-        ]
+        "keys": _keys("STABILITY_API_KEYS", "YOUR_STABILITY_API_KEY")
     },
     "pollinations": {
         "endpoint": "https://image.pollinations.ai/prompt/"
     },
     "gemini": {
-        "keys": [
-            "AIzaSyBZ_Mea6_FaJVcWTYhc4r1OAlGzjdQIkxw",
-            "AIzaSyCyuyG-IxIyJYp4sw5BpJCPWUlUvG-M9lw",
-            "AIzaSyA9rvL4I_VTJ6SPGZ19Ug-xbXfUxT5GZrU",
-            "AIzaSyDZS2J4I02v_fogb47qbpFzUOiZFpt8-CI",
-            "AIzaSyAfX5U8uu5fLpqTNEn9pvibUWh9PWLAFrk",
-            "AIzaSyDdFU9MHjKf6Ga-cXzvE-niOnGACx8BQI4"
-        ]
+        "keys": _keys("GEMINI_API_KEYS", "YOUR_GEMINI_API_KEY")
     },
     "status_file": "api_status.json",
     "timeout": 40
